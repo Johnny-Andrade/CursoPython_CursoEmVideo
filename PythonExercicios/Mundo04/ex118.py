@@ -11,8 +11,8 @@ class Churrasco:
         carneRecomendada = self.consumo*self.pessoas
         custoTotal = carneRecomendada * self.preco
         precopessoa = custoTotal / self.pessoas
-        msg = f'Analisando [green]{self.nome}[/] com [blue]{self.pessoas} convidados[/]!\nConsiderando que cada participante come {self.consumo}Kg de carne...\nRecomendo comprar [blue]{carneRecomendada:,.2f}Kg[/] de Carne.\nO custo total será de [green]R${custoTotal:,.2f}[/]\nCada pessoa pagará [red]R${precopessoa}[/]'
-        caixa = Panel(f'{msg}', title=self.nome, style='white', width=80)
+        msg = f'Analisando [green]{self.nome}[/] com [blue]{self.pessoas} convidados[/]!\nConsiderando que cada participante come {self.consumo}Kg de carne e cada Kg custa R${self.preco:,.2f}\nRecomendo comprar [blue]{carneRecomendada:,.2f}Kg[/] de Carne.\nO custo total será de [green]R${custoTotal:,.2f}[/]\nCada pessoa pagará [red]R${precopessoa}[/]'
+        caixa = Panel(f'{msg}', title=self.nome, style='white', width=104)
         print(caixa)
 
 c1 = Churrasco('Churras dos Amigos', 15)
