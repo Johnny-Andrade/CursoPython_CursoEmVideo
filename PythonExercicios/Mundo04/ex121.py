@@ -2,12 +2,16 @@ from rich import print
 class Caneta:
     def __init__(self, cor = 'azul'):
         self.tampa = False
-        if cor.lower() == 'azul':
-            self.cor = 'blue'
-        elif cor.lower() == 'verde':
-            self.cor = 'green'
-        elif cor.lower() == 'vermelho':
-            self.cor = 'red'
+        match cor.lower().strip():
+            case "azul":
+                self.cor = 'blue'
+            case "verde":
+                self.cor = 'green'
+            case "vermelho" | "vermelha":
+                self.cor = 'red'
+            case _:
+                self.cor = 'black'
+                print('Não encontramos sua cor, portanto escolhemos preto!')
     
     def destampar(self):
         if self.tampa == True:
@@ -23,13 +27,12 @@ class Caneta:
     
     def escrever(self, msg):
         if self.tampa == False:
-            print(':no_entry_sign: A caneta está [red]tampada[/]!')
+            print(':prohibited: A caneta está [red]tampada[/]!')
         else:
             print(f'[{self.cor}]{msg}[/]', end='')
     
-    def quebrar_linha(self, x):
-        for n in range(0,x):
-            print()
+    def quebrar_linha(self, quant):
+        print('\n' * quant, end='')
 
 c1 = Caneta('azul')
 c2 = Caneta('vermelho')
