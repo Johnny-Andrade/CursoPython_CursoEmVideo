@@ -1,63 +1,54 @@
 from rich import print
 from rich.panel import Panel
 class ControleRemoto:
+    canal_max = 5
+    volume_max = 5
     def __init__(self):
-        self.ligado = False
-        self.canal = 1
-        self.volume = 1
+        self.ligado:bool = False
+        self.canal:int = 1
+        self.volume:int = 1
         self.comando = ''
     
     def alterarCanal(self):
         if self.comando == '>':
-            if self.canal >= 5:
+            if self.canal >= self.canal_max:
                 self.canal = 1
             else:
                 self.canal += 1
         if self.comando == '<':
             if self.canal <= 1:
-                self.canal = 5
+                self.canal = self.canal_max
             else:
                 self.canal -= 1
     
     def alterarVolume(self):
         if self.comando == '+':
-            if self.volume < 5:
+            if self.volume < self.volume_max:
                 self.volume += 1
         if self.comando == '-':
             if self.volume > 1:
                 self.volume -= 1
     
     def ligaDesliga(self):
-        if self.ligado == False:
-            self.ligado = True
-        else:
-            self.ligado = False
+        self.ligado = not self.ligado
     
     def PainelTV(self):
-        TVOff = Panel(':no_entry_sign:[red] A TV está desligada[/]', title = '[ TV ]', style = 'white', width = 34)
+        TVOff = Panel(':prohibited:[red] A TV está desligada[/]', title = '[ TV ]', style = 'white', width = 34)
         if self.ligado == False:
             print(TVOff)
         else:
-            if self.canal == 1:
-                CanalGrafico = '[white on yellow] 1 [/]  2   3   4   5 '
-            elif self.canal == 2:
-                CanalGrafico = ' 1  [white on yellow] 2 [/]  3   4   5 '
-            elif self.canal == 3:
-                CanalGrafico = ' 1   2  [white on yellow] 3 [/]  4   5 '
-            elif self.canal == 4:
-                CanalGrafico = ' 1   2   3  [white on yellow] 4 [/]  5 '
-            elif self.canal == 5:
-                CanalGrafico = ' 1   2   3   4  [white on yellow] 5 [/]'
-            if self.volume == 1:
-                VolGrafico = '[green on green]█[/]████'
-            elif self.volume == 2:
-                VolGrafico = '[green on green]██[/]███'
-            elif self.volume == 3:
-                VolGrafico = '[green on green]███[/]██'
-            elif self.volume == 4:
-                VolGrafico = '[green on green]████[/]█'
-            elif self.volume == 5:
-                VolGrafico = '[green on green]█████[/]'
+            CanalGrafico = 'CANAL = '
+            for n in range (1,self.canal_max+1):
+                if self.canal == (n):
+                    CanalGrafico += f'[white on yellow] {n} [/]'
+                else:
+                    CanalGrafico += f' {n} '
+            VolGrafico = 'VOLUME = '
+            for volume in range(1,self.volume_max+1):
+                if volume <= self.volume:
+                    VolGrafico += '[green on green] [/]'
+                else:
+                    VolGrafico += '[black on white] [/]'
             TVOn = Panel(f'{CanalGrafico}\n{VolGrafico}', title='[ TV ]', style='white', width=34)
             print(TVOn)
     
@@ -65,14 +56,17 @@ class ControleRemoto:
         while True:
             self.PainelTV()            
             self.comando = str(input(f'< CH{self.canal} >   - VOL{self.volume} +  ')).strip()
-            if self.comando == '@':
-                self.ligaDesliga()
-            elif self.comando == '>' or self.comando == '<':
-                self.alterarCanal()
-            elif self.comando == '+' or self.comando == '-':
-                self.alterarVolume()
-            elif self.comando == 0 or self.comando == '0':
-                break
-
+            match self.comando:
+                case '@':
+                    self.ligaDesliga()
+                case '>' | '<':
+                    self.alterarCanal()
+                case '+' | '-':
+                    self.alterarVolume()
+                case 0 | '0':
+                    break
+                case _:
+                    print('\n:prohibited: [red]Comando não existente![/] ')
+                
 controle = ControleRemoto()
 controle.iniciar()
